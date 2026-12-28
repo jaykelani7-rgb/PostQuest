@@ -135,6 +135,9 @@ test('standalone production backend with disposable SQLite and uploads', async (
     })
     return (await response.json()).result
   }
+  const defaults = JSON.parse((await tool('get_pack_schedule')).content[0].text)
+  assert.equal(defaults.packs.length, 8)
+  assert.ok(defaults.packs.every((pack) => pack.open && pack.task && pack.moment))
   const progress = JSON.parse((await tool('get_team_progress', 'local-builders')).content[0].text)
   assert.equal(progress.total, 1)
   assert.equal(progress.missing.length, 7)

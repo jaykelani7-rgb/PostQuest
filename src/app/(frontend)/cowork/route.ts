@@ -24,7 +24,26 @@ const tools = [
 }));
 
 async function lookup(name: string, value: string) {
-  if (name === "get_pack_schedule") return getSeason();
+  if (name === "get_pack_schedule") {
+    const season = await getSeason();
+    // The CMS only stores overrides. Unscheduled packs are open by default, just like the board.
+    const now = Date.now();
+    return {
+      name: season.name,
+      packs: questIds.map((quest) => {
+        const custom = season.packs.find((entry) => entry.quest === quest);
+        const opensAt = custom?.opensAt ?? null;
+        return {
+          quest,
+          moment: custom?.moment ?? quests[quest].title,
+          task: quests[quest].task,
+          cue: custom?.cue ?? null,
+          opensAt,
+          open: !opensAt || Date.parse(opensAt) <= now,
+        };
+      }),
+    };
+  }
   if (!new RegExp(slug.pattern).test(value)) return null;
   const base = process.env.NEXT_PUBLIC_SITE_URL;
   if (name === "get_public_card") {
