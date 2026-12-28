@@ -1,0 +1,25 @@
+# Free demo only. SQLite and uploads reset on sleep, restart or redeploy.
+services:
+  - type: web
+    name: postquest
+    runtime: docker
+    branch: main
+    region: singapore
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/globals/season
+    autoDeployTrigger: commit
+    buildFilter:
+      ignoredPaths:
+        - tests/**
+        - docs/**
+        - README.md
+    envVars:
+      - key: PAYLOAD_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: SARVAM_API_KEY
+        sync: false
