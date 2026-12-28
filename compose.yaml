@@ -1,0 +1,30 @@
+services:
+  postquest:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://127.0.0.1:${POSTQUEST_PORT:-3000}}
+    restart: unless-stopped
+    init: true
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/globals/season').then(async res => { if (!res.ok || !(await res.json()).name) process.exit(1) }).catch(() => process.exit(1))"
+      start_period: 20s
+      start_interval: 3s
+      interval: 30s
+      timeout: 8s
+      retries: 3
+    environment:
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET:?Set a private signing secret}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+    ports:
+      - "127.0.0.1:${POSTQUEST_PORT:-3000}:3000"
+    volumes:
+      - postquest_data:/data
+volumes:
+  postquest_data:

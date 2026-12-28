@@ -1,0 +1,10 @@
+{
+  "description": "Turn eight hackathon moments into collectible cards. Write, rip and share your build with PostQuest.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

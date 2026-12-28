@@ -1,0 +1,214 @@
+.builder-tools {
+  background: var(--card-paper);
+  border: 2px solid;
+}
+.builder-tools .sv-row:has(> button[aria-expanded]) > button {
+  flex: 1;
+  white-space: nowrap;
+}
+.builder-tools .sv-row:has(> button[aria-expanded]) > button:first-child {
+  background: var(--lime);
+}
+.host-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.host-head b {
+  font: 800 25px/1 var(--display);
+}
+.host-head span {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border: 2px solid;
+  background: var(--lime);
+  border-radius: 16px;
+  transform: rotate(-7deg);
+  box-shadow: 3px 3px var(--ink);
+}
+.build-flow,
+.build-review,
+.finale-fields,
+.finale-content,
+.finale-fields label,
+.finale-content label {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  align-content: start;
+}
+.build-flow {
+  padding-top: 14px;
+  border-top: 1px dashed var(--ink);
+}
+.build-flow > strong {
+  font-size: 20px;
+  line-height: 1.16;
+}
+.build-flow label,
+.finale label {
+  font-size: 15px;
+  font-weight: 700;
+  gap: 5px;
+  min-width: 0;
+}
+.build-flow textarea,
+.build-flow input:not([type="file"]),
+.finale input:not([type="checkbox"]),
+.finale textarea,
+.finale select {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  padding: 10px;
+  border-radius: 9px;
+  border: 1.5px solid var(--ink);
+  background: white;
+  font-size: 16px;
+  font-weight: 480;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.build-flow summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+.build-flow audio {
+  width: 100%;
+  min-width: 0;
+}
+.gh-list {
+  max-height: 215px;
+  display: grid;
+  gap: 6px;
+  overflow: auto;
+}
+.gh-list button {
+  display: grid;
+  justify-content: start;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.gh-list button[aria-pressed="true"] {
+  background: var(--lime);
+}
+.gh-list small {
+  font: 700 11px var(--mono);
+  color: #494954;
+}
+.finale-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.finale-links button {
+  font-size: 15px;
+  padding-inline: 11px;
+}
+.finale-links button:first-child {
+  background: var(--lime);
+}
+.overlay.finale {
+  width: min(940px, calc(100% - 24px));
+}
+.overlay.finale h2 {
+  font-size: clamp(36px, 6vw, 66px);
+  margin-block: 12px;
+}
+.finale-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 26px;
+  margin-top: 24px;
+}
+.finale-fields {
+  background: var(--card-paper);
+  padding: 16px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  align-self: start;
+}
+.finale small,
+.finale p {
+  font-size: 14px;
+  line-height: 1.4;
+  color: #514d44;
+  overflow-wrap: anywhere;
+}
+.finale .sv-error {
+  color: #942211;
+}
+.finale-fields .finale-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.finale input[type="checkbox"] {
+  accent-color: var(--cobalt);
+  width: 18px;
+  height: 18px;
+}
+.finale button {
+  font-size: 16px;
+  white-space: normal;
+}
+.finale .text-link {
+  margin-top: 0;
+}
+.scene-list {
+  display: grid;
+  gap: 8px;
+  max-height: 44vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 3px 8px 3px 3px;
+}
+.scene-list label span {
+  font: 700 12px/1.5 var(--mono);
+  text-transform: uppercase;
+  color: #2136c8;
+}
+.scene-list label div {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+.scene-list i {
+  width: 24%;
+  background-position: center;
+  background-size: cover;
+  flex: none;
+  border-radius: 8px;
+  border: 1.5px solid;
+}
+.reel-player {
+  max-height: 52vh;
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 13px;
+  justify-self: center;
+  max-width: 100%;
+}
+@media (max-width: 720px) {
+  .overlay.finale .modal-body {
+    padding: 22px 15px;
+  }
+  .finale-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .finale-fields {
+    padding: 12px;
+  }
+  .finale-fields button {
+    font-size: 15px;
+  }
+  .builder-tools .sv-row:has(> button[aria-expanded]) > button {
+    font-size: 13px;
+    padding-inline: 7px;
+  }
+}
