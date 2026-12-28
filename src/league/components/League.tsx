@@ -17,6 +17,7 @@ import {
 import { Mark } from "./chrome";
 import type { Season } from "../server/data";
 import { download, reminderFile } from "../client/device";
+import Workshop from "./Workshop";
 import Guide from "./Guide";
 import type { Idea } from "../domain/ideas";
 import LeagueStudio from "./LeagueStudio";
@@ -35,7 +36,7 @@ import { TeamPanel } from "./TeamPanel";
 import { TradingCard } from "./TradingCard";
 import useSounds from "../client/useSounds";
 
-type Panel = "studio" | "guide" | "research" | "season" | "movie" | "kit" | null;
+type Panel = "judge" | "studio" | "guide" | "research" | "season" | "movie" | "kit" | null;
 type Packs = Record<string, PackState>;
 
 function Header({ start, sound, toggle }: { start: () => void; sound: boolean; toggle: () => void }) {
@@ -79,6 +80,7 @@ function Header({ start, sound, toggle }: { start: () => void; sound: boolean; t
         <nav id="league-nav" aria-label="Main" className={menu ? "open" : ""}>
           <a href="#packs">Packs</a>
           <a href="#rarity">Rarity</a>
+          <a href="#tools">Tools</a>
           <a href="#binder">
             Binder <span className="count">{completed.length}/8</span>
           </a>
@@ -494,6 +496,12 @@ export default function League({ season, renderedAt }: { season: Season | null; 
       <Header start={start} sound={sound} toggle={toggle} />
       <main>
         <Hero start={start} open={open} name={season?.name} />
+        <Workshop
+          judge={() => {
+            setCurrent(board.find((idea) => idea.id === "demo" && !packs.demo.locked) ?? next() ?? current);
+            setPanel("judge");
+          }}
+        />
         <PackGrid open={open} packs={packs} remind={remind} now={now} />
         <Rarity research={() => setPanel("research")} />
         <Binder finale={setPanel} open={open} start={start} season={() => setPanel("season")} />
@@ -520,14 +528,15 @@ export default function League({ season, renderedAt }: { season: Season | null; 
           className={
             panel === "movie" || panel === "kit"
               ? "overlay finale"
-              : panel === "studio" || panel === "season"
+              : panel === "studio" || panel === "judge" || panel === "season"
                 ? "overlay league-studio"
                 : "overlay"
           }
           close={() => setPanel(null)}
         >
-          {panel === "studio" ? (
+          {panel === "studio" || panel === "judge" ? (
             <LeagueStudio
+              judge={panel === "judge"}
               key={current.id}
               idea={current}
               select={open}

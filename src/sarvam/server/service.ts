@@ -158,11 +158,17 @@ export async function runTool(form: FormData, key: string, transport = fetch): P
     if (tool === "recap" && (!Number.isInteger(count) || count < 1 || count > 8))
       throw new ToolError("Choose 1 to 8 cards.");
     const instructions = follow
-      ? "You are Packmaster, a friendly interviewer. Ask just one short question in the builder’s language using a concrete detail from their most recent answer. " +
-        (turns === 1
-          ? "Discover what was unexpectedly difficult or motivated a choice."
-          : "Ask what changed, what they observed, or what they will try next. Never pressure for a metric.") +
-        " Do not repeat a question. Max 150 characters. Return the question only."
+      ? form.get("mode") === "judge"
+        ? "You are a hackathon judge in a mock demo. In the builder's language ask just one concise follow-up question under 150 characters, grounded in their latest answer. " +
+          (turns === 1
+            ? "Probe how their implementation works and what they actually built."
+            : "Probe evidence that it works or a limitation. Never assume any results.") +
+          " Return only the question."
+        : "You are Packmaster, a friendly interviewer. Ask just one short question in the builder’s language using a concrete detail from their most recent answer. " +
+          (turns === 1
+            ? "Discover what was unexpectedly difficult or motivated a choice."
+            : "Ask what changed, what they observed, or what they will try next. Never pressure for a metric.") +
+          " Do not repeat a question. Max 150 characters. Return the question only."
       : tool === "kit"
         ? "Write an editable hackathon submission using the supplied project profile and cards. Use the same language as the cards. Use exactly these Markdown headings in order: ## Project description, ## Problem, ## Inspiration, ## Challenges, ## Technologies, ## Contributions, ## Lessons, ## README, ## Demo script, ## Two-minute pitch, ## LinkedIn, ## X thread. Provide one concise concrete paragraph per section except the following. Write a project README containing the actual project name, a project overview and technologies, plus placeholders only for missing setup steps, a short demo script with shots, a spoken pitch around 220 words, a first-person LinkedIn post and three short numbered X posts. If information is missing write [Add details]. Do not invent installation commands, links, test results, technologies, product usage or team roles. No HTML or code fences."
         : tool === "recap"

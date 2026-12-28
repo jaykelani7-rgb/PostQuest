@@ -14,6 +14,7 @@ import "@/league/styles/league.css"
 import "@/sarvam/client/tools.css"
 import "@/league/styles/playtest.css"
 import "@/league/styles/finale.css"
+import "@/league/styles/workshop.css"
 import { LeagueSession } from "@/league/client/session"
 
 const defaultTitle = "PostQuest · Build League"

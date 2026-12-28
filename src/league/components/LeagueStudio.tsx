@@ -76,6 +76,7 @@ const headline: Record<Tier, string> = {
 type Phase = "write" | "tear" | "rip" | "share";
 
 export default function LeagueStudio({
+  judge,
   idea,
   select,
   packs,
@@ -85,6 +86,7 @@ export default function LeagueStudio({
   showBinder,
   showSeason,
 }: {
+  judge: boolean;
   idea: Idea;
   select: (idea: Idea) => void;
   packs: Record<string, PackState>;
@@ -104,8 +106,8 @@ export default function LeagueStudio({
   const qr = useRef<HTMLCanvasElement>(null);
   const link = links[idea.id];
   const pulled = completed.includes(idea.id) && draft.post !== undefined;
-  const [phase, setPhase] = useState<Phase>(pulled ? "share" : "write");
-  const [step, setStep] = useState(pulled ? 4 : 0);
+  const [phase, setPhase] = useState<Phase>(pulled && !judge ? "share" : "write");
+  const [step, setStep] = useState(pulled && !judge ? 4 : 0);
   const [fresh, setFresh] = useState(false);
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState<"" | "image" | "share" | "gif">("");
@@ -449,6 +451,7 @@ export default function LeagueStudio({
           ) : null}
 
           <BuildTools
+            judge={judge}
             idea={idea}
             draft={draft}
             edit={edit}

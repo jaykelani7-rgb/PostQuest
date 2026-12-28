@@ -13,6 +13,7 @@ import { validLink } from "../domain/event";
 import type { Chapter } from "../client/movie";
 import type { IdeaId } from "../domain/ideas";
 
+import { savedRules } from "./Workshop";
 import type { Tab } from "./FinaleLinks";
 function read(key: string) {
   try {
@@ -29,6 +30,8 @@ function saveFile(blob: Blob, name: string) {
 export function Finale({ tab }: { tab: Tab }) {
   const entries = useSeasonEntries();
   const session = useSession();
+  const [rules] = useState(savedRules);
+  const [includeRules, setIncludeRules] = useState(false);
   const isKit = tab === "kit";
   const [profile, setProfile] = useState<Profile>(() => {
     const log = read("postquest:sarvam-log"),
@@ -139,6 +142,22 @@ export function Finale({ tab }: { tab: Tab }) {
         const parts = documents(profile, moments, text);
         const files: Record<string, Uint8Array> = {};
         for (const [path, body] of Object.entries(parts)) files[path] = strToU8(body);
+        if (includeRules && rules.length)
+          files["requirements.md"] = strToU8(
+            "# Rulebook review\n\n" +
+              rules
+                .map(
+                  (r) =>
+                    "- [" +
+                    (r.done ? "x" : " ") +
+                    "] " +
+                    r.label.replace(/[<>\[\]\r\n]/g, " ") +
+                    " (page " +
+                    r.page +
+                    ")",
+                )
+                .join("\n"),
+          );
         const bytes = zipSync(files);
         saveFile(new Blob([new Uint8Array(bytes)], { type: "application/zip" }), "postquest-submission.zip");
       } else {
@@ -281,6 +300,16 @@ export function Finale({ tab }: { tab: Tab }) {
                   Download ZIP
                 </button>
               </div>
+              {!!rules.length && (
+                <label style={{ display: "flex", alignItems: "center" }}>
+                  <input
+                    type="checkbox"
+                    checked={includeRules}
+                    onChange={(e) => setIncludeRules(e.target.checked)}
+                  />
+                  Include my rulebook checklist in the ZIP
+                </label>
+              )}
               <small>
                 Includes your draft, build log, public source links and any sections headed README, Demo
                 script, Two-minute pitch, LinkedIn or X thread. Check local URLs before submitting.

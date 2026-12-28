@@ -129,6 +129,23 @@ test('standalone production backend with disposable SQLite and uploads', async (
   const link = '/card/' + slug
   assert.equal((await request(link)).status, 200)
   assert.equal((await request('/team/local-builders')).status, 200)
+  const tool = async (name, slug) => {
+    const response = await post('/cowork', {
+      jsonrpc: '2.0', method: 'tools/call', id: 1, params: { name, arguments: { slug } },
+    })
+    return (await response.json()).result
+  }
+  const progress = JSON.parse((await tool('get_team_progress', 'local-builders')).content[0].text)
+  assert.equal(progress.total, 1)
+  assert.equal(progress.missing.length, 7)
+  assert.equal(progress.recent[0].slug, slug)
+  const published = JSON.parse((await tool('get_public_card', slug)).content[0].text)
+  assert.equal(published.story, 'We improved the demo.')
+  assert.deepEqual(Object.keys(published).sort(), ['detail','handle','quest','question','source','story','test','url'])
+  assert.equal((await tool('get_public_card', 'missing')).isError, true)
+  assert.equal(await tool('delete_card', slug), undefined)
+  assert.equal((await post('/cowork', {}, { Origin: 'https://example.invalid' })).status, 403)
+  assert.equal((await post('/workshop', {})).status, 403)
   const edit = await post(
     '/api/cards/' + id,
     { story: 'We improved the demo again.' },

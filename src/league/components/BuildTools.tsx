@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Bot, GitBranch, Mic, Undo2, Volume2 } from "lucide-react";
+import { LiveInterview } from "./LiveInterview";
 import { VoiceNote } from "@/sarvam/client/VoiceNote";
 import { requestTool, useTool } from "@/sarvam/client/useTool";
 import { languages } from "@/sarvam/catalog.mjs";
@@ -55,9 +56,11 @@ function ReviewDraft({
   );
 }
 
-function Interview({ idea, apply }: { idea: Idea; apply: Apply }) {
+function Interview({ idea, apply, judge }: { idea: Idea; apply: Apply; judge: boolean }) {
   const [turns, setTurns] = useState<Turn[]>([]);
-  const [prompt, ask] = useState<string>(idea.question);
+  const [prompt, ask] = useState<string>(
+    judge ? "Who has this problem, and what can you show me working today?" : idea.question,
+  );
   const [answer, write] = useState("");
   const [draft, review] = useState<Answers | null>(null);
   const [voice, showVoice] = useState(false);
@@ -78,7 +81,7 @@ function Interview({ idea, apply }: { idea: Idea; apply: Apply }) {
     try {
       const result = await requestTool(
         "interview",
-        { text: JSON.stringify(all), turn: String(all.length) },
+        { text: JSON.stringify(all), turn: String(all.length), mode: judge ? "judge" : "interview" },
         attempt.signal,
       );
       if (result.kind === "draft")
@@ -103,7 +106,9 @@ function Interview({ idea, apply }: { idea: Idea; apply: Apply }) {
         </span>
         <div>
           <b>Packmaster</b>
-          <p>Short interview · {turns.length + 1} of 3</p>
+          <p>
+            {judge ? "Judge practice" : "Short interview"} · {turns.length + 1} of 3
+          </p>
         </div>
       </div>
       {turns.map((turn, i) => (
@@ -121,6 +126,7 @@ function Interview({ idea, apply }: { idea: Idea; apply: Apply }) {
         </>
       ) : (
         <>
+          {!turns.length && <LiveInterview judge={judge} pack={idea.id} question={prompt} review={review} />}
           <strong dir="auto">{prompt}</strong>
           <div className="sv-row">
             <select
@@ -415,19 +421,21 @@ function Github({ idea, apply, locked }: { idea: Idea; apply: Apply; locked: (id
 }
 
 export function BuildTools({
+  judge,
   idea,
   draft,
   edit,
   select,
   locked,
 }: {
+  judge: boolean;
   idea: Idea;
   draft: Draft;
   edit: (next: Partial<Draft>) => void;
   select: (idea: Idea) => void;
   locked: (id: IdeaId) => boolean;
 }) {
-  const [mode, open] = useState("");
+  const [mode, open] = useState(judge ? "talk" : "");
   const session = useSession();
   const [past, keep] = useState<Draft | null>(null);
   function apply(data: Answers, id: IdeaId, source?: string) {
@@ -462,7 +470,7 @@ export function BuildTools({
           From GitHub
         </button>
       </div>
-      {mode === "talk" && <Interview idea={idea} apply={apply} />}
+      {mode === "talk" && <Interview judge={judge} idea={idea} apply={apply} />}
       {mode === "git" && <Github idea={idea} apply={apply} locked={locked} />}
       {draft.source && (
         <div className="sv-row">

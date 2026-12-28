@@ -1,0 +1,94 @@
+.league-bounds.workshop {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-block: 32px 0;
+}
+.workshop > button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 16px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 3px 4px var(--ink);
+  background: var(--card-paper);
+  text-align: left;
+  font: 800 clamp(17px, 1.5vw, 22px)/1 var(--display);
+}
+.workshop > button:hover {
+  background: var(--lime);
+  transform: translateY(-2px);
+}
+.workshop > button svg:first-child {
+  color: var(--cobalt);
+  flex-shrink: 0;
+}
+.workshop > button svg:last-child {
+  margin-left: auto;
+}
+.workshop small {
+  display: block;
+  font: 700 11px/1.35 var(--mono);
+  margin-top: 6px;
+}
+.work-lang {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+}
+.work-list {
+  max-height: 44vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-right: 10px;
+}
+.work-list li {
+  padding: 12px 0;
+  border-top: 1px dashed var(--ink);
+}
+.work-list label {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.work-list small,
+.work-list details {
+  display: block;
+  margin: 5px 0 0 24px;
+}
+.work-list summary {
+  font: 700 12px var(--mono);
+  cursor: pointer;
+  color: #273dbd;
+}
+.finale-content progress {
+  accent-color: var(--cobalt);
+  width: 100%;
+}
+@media (max-width: 1020px) {
+  .league-bounds.workshop {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .league-bounds.workshop {
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .workshop > button {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+    padding: 12px 9px;
+    font-size: 16px;
+  }
+  .workshop > button span {
+    grid-column: 1/3;
+    grid-row: 2;
+  }
+  .workshop small {
+    font-size: 10px;
+  }
+}

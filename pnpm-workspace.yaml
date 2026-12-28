@@ -10,3 +10,5 @@ allowBuilds:
   unrs-resolver: true
   sharp: true
   core-js: false
+  node: false
+  speaker: false
