@@ -1,0 +1,159 @@
+1
+00:00:00,160 --> 00:00:02,990
+Two buses on the map.
+One in real life.
+
+2
+00:00:03,000 --> 00:00:05,210
+We fixed it at 2 a.m. Who remembers?
+
+3
+00:00:05,320 --> 00:00:06,520
+PostQuest does!
+
+4
+00:00:06,550 --> 00:00:08,470
+Eight hackathon moments,
+eight collectible cards.
+
+5
+00:00:08,480 --> 00:00:10,420
+And wait till you see
+what that bug unlocks.
+
+6
+00:00:10,560 --> 00:00:13,680
+Document AI turns the rulebook
+into a checklist.
+
+7
+00:00:13,690 --> 00:00:15,040
+Then you face the judge.
+
+8
+00:00:15,250 --> 00:00:16,650
+Since I’m judging this,
+
+9
+00:00:16,650 --> 00:00:20,050
+can you explain how the implementation
+works and what parts you built yourself?
+
+10
+00:00:20,350 --> 00:00:22,800
+I missed the last bus twice.
+
+11
+00:00:22,990 --> 00:00:24,540
+Dictate cleans up my Hindi.
+
+12
+00:00:24,570 --> 00:00:26,900
+Saaras gives me the English. Watch this.
+
+13
+00:00:27,080 --> 00:00:29,080
+See that tiny button change?
+
+14
+00:00:29,110 --> 00:00:31,910
+Gemma caught it, just by
+comparing two screenshots.
+
+15
+00:00:32,080 --> 00:00:33,740
+Sarvam polishes the draft.
+
+16
+00:00:33,780 --> 00:00:37,810
+Prism checks for privacy risks, clarity,
+and whether anyone would actually reply.
+
+17
+00:00:37,960 --> 00:00:40,040
+Okay. Seal it. Rip it!
+
+18
+00:00:41,000 --> 00:00:42,670
+We pulled a Legendary!
+
+19
+00:00:42,790 --> 00:00:44,310
+For fixing a bus bug!
+
+20
+00:00:44,520 --> 00:00:47,970
+Now tap the screenshot.
+Where would you find your bus?
+
+21
+00:00:48,240 --> 00:00:49,960
+You just ran a playtest.
+
+22
+00:00:50,120 --> 00:00:52,930
+Want that post in Hindi?
+Mayura translates it.
+
+23
+00:00:53,040 --> 00:00:54,240
+Listen to Bulbul.
+
+24
+00:00:54,400 --> 00:00:56,910
+We fixed the duplicate arrivals.
+
+25
+00:00:57,080 --> 00:01:00,690
+Content Studio even dubs
+the entire recap, subtitles included.
+
+26
+00:01:00,860 --> 00:01:03,650
+I missed my last campus bus twice.
+
+27
+00:01:05,000 --> 00:01:06,620
+Share a card with one link.
+
+28
+00:01:06,640 --> 00:01:10,180
+Collect all eight, and that shiny
+season card is yours.
+
+29
+00:01:10,540 --> 00:01:12,620
+So, how’s our test team doing?
+
+30
+00:01:12,860 --> 00:01:14,300
+Cowork checked the deck.
+
+31
+00:01:14,340 --> 00:01:16,150
+One card down. Seven to go.
+
+32
+00:01:16,230 --> 00:01:18,020
+Yeah, we’ve got some work to do.
+
+33
+00:01:18,430 --> 00:01:21,440
+Eleven Sarvam products,
+one story in your language.
+
+34
+00:01:21,490 --> 00:01:22,890
+And that 2 a.m. bug?
+
+35
+00:01:22,980 --> 00:01:24,440
+Now everyone remembers.
+
+36
+00:01:24,990 --> 00:01:27,030
+Scan the code. Open PostQuest.
+
+37
+00:01:27,190 --> 00:01:29,530
+Build it. Pack it. Share it!

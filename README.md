@@ -1,8 +1,21 @@
 # PostQuest Build League
 
-PostQuest runs as one Next.js app with Payload CMS, SQLite and local image storage. It runs independently of Figma Make.
+Turn hackathon moments into collectible cards. Record a build update, show what changed in a screenshot, then tear open a pack and share the result with your team.
+
+[![Try PostQuest and open the Bug Hunter pack](docs/demo/PostQuest-Thumbnail.jpg)](https://postquest-f71b.onrender.com/)
+
+[Try PostQuest](https://postquest-f71b.onrender.com/) · [Read the demo transcript](docs/demo/PostQuest-V2.en.srt)
+
+The demo follows a campus transit team fixing duplicate bus arrivals and shows all 11 Sarvam integrations. The free demo server may take a moment to wake up. Published demo data can reset on sleep, restart or redeploy.
+
+## Sarvam integrations
+
+- [Studio and card reader](docs/sarvam.md) use Dictate, Saaras, Token Factory, Sarvam 105B, Prism, Mayura and Bulbul to turn voice notes and screenshots into multilingual posts.
+- [Build tools](docs/workshop.md) use Document AI to check event rules, Voice Agents for judge practice, Content Studio to dub recaps and Cowork to review team progress.
 
 ## Run locally
+
+PostQuest runs as one Next.js app with Payload CMS, SQLite and local image storage. It runs independently of Figma Make.
 
 Use the Node and pnpm versions in [.mise.toml](.mise.toml). From the project root run
 

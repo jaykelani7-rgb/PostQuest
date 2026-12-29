@@ -33,3 +33,10 @@ logs/
 # Local QA exports and editor state
 /artifacts/
 /.figma/
+
+# Keep video exports local.
+*.[mM][pP]4
+*.[mM][oO][vV]
+*.[wW][eE][bB][mM]
+*.[mM]4[vV]
+*.[mM][kK][vV]

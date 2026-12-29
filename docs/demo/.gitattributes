@@ -1,0 +1,3 @@
+# Keep these downloads usable in normal clones, including ones with local LFS rules.
+*.jpg -filter -diff -merge -text
+*.png -filter -diff -merge -text
