@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ConversationAgent } from "@sarvam/voice-agents-sdk/browser";
 import { requestTool } from "@/sarvam/client/useTool";
 import type { Draft } from "../domain/rarity";
+import { appendTranscript } from "../domain/transcript";
 
 type Config = { org_id: string; workspace_id: string; app_id: string };
 export function LiveInterview({
@@ -70,13 +71,7 @@ export function LiveInterview({
         },
         audioInterface: new BrowserAudioInterface(),
         transcriptCallback: async ({ role, content }) => {
-          if (current === generation.current)
-            edit((t) =>
-              (t + (t ? "\n" : "") + (role === "user" ? "Builder" : "Packmaster") + ": " + content).slice(
-                0,
-                2900,
-              ),
-            );
+          if (current === generation.current) edit((t) => appendTranscript(t, role, content));
         },
         endCallback: async () => {
           if (current === generation.current) {

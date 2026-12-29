@@ -2,6 +2,20 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { ticket, readTicket, startDocument, startDub, extractRules } from "../src/sarvam/server/workshop.ts";
 import { GET } from "../src/app/(frontend)/voice/[...path]/route.ts";
+import { appendTranscript } from "../src/league/domain/transcript.ts";
+
+test("a longer transcript update replaces the partial answer and keeps distinct turns", () => {
+  const partial = "We replayed 3 recorded routes and verified each bus appeared only once.";
+  const full = partial + " We still need to test with real riders.";
+  const question = "Packmaster: What are the limitations?";
+  const first = appendTranscript(question, "user", partial);
+  const result = appendTranscript(first, "user", full);
+  assert.equal(result, question + "\nBuilder: " + full);
+  assert.equal(appendTranscript(result, "user", full), result);
+  assert.equal(appendTranscript(result, "user", "Next week."), result + "\nBuilder: Next week.");
+  assert.equal(appendTranscript(result, "bot", full), result + "\nPackmaster: " + full);
+  assert.equal(appendTranscript("", "user", "a".repeat(3000)).length, 2900);
+});
 
 test("job tickets bind product, job, expiry and deployment", (t) => {
   const token = ticket("dub", "sample-123", "test");
